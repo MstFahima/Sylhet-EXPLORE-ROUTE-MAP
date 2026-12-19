@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#103d35">
+<meta name="description" content="Sylhet Explorer — discover destinations, local food and plan your Sylhet trip.">
+<title>Home | Sylhet Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="multipage.css">
+</head>
+<body>
+<div class="topline">✦ &nbsp; DISCOVER THE GREEN HEART OF BANGLADESH <span>TRAVEL THOUGHTFULLY · EXPLORE SYLHET</span></div>
+<header class="header">
+ <a class="logo" href="index.html"><span class="logo-icon">S<span>✦</span></span><span>SYLHET<small>EXPLORER</small></span></a>
+ <button class="hamburger" id="hamburger" aria-label="Toggle menu">☰</button>
+ <nav id="nav">
+  <a href="index.html" data-nav="home">Home</a><a href="destinations.html" data-nav="destinations">Destinations</a>
+  <a href="food.html" data-nav="food">Local food</a><a href="map.html" data-nav="map">Map</a>
+  <a href="weather.html" data-nav="weather">Weather</a><a href="planner.html" data-nav="planner">Trip planner</a>
+  <a href="contact.html" data-nav="contact">Contact</a>
+ </nav>
+ <div class="head-actions"><a class="text-btn" href="saved.html">♡ Saved</a><a class="btn btn-small" href="account.html" id="accountLink">Sign in</a></div>
+</header>
+<main>
+
+<section class="hero home-hero"><div class="hero-bg"></div><div class="hero-content">
+ <span class="eyebrow light">DISCOVER THE GREEN HEART OF BANGLADESH</span>
+ <h1>Begin your<br><em>Sylhet travel journey.</em></h1>
+ <p>Discover beautiful rivers, tea gardens, hills and unforgettable local experiences — all in one place.</p>
+</div>
+<form class="travel-search" id="quickSearch">
+ <label><span>⌖ &nbsp; LOCATION</span><select id="quickLocation"><option value="">Where to?</option><option>Jaflong</option><option>Ratargul Swamp Forest</option><option>Bisanakandi</option><option>Lalakhal</option><option>Sreemangal</option><option>Tanguar Haor</option></select></label>
+ <label><span>♧ &nbsp; TRIP TYPE</span><select id="quickType"><option value="">Any type</option><option>Nature</option><option>Water</option><option>Culture</option></select></label>
+ <label><span>▣ &nbsp; DURATION</span><select id="quickDuration"><option value="">Any duration</option><option>1 day</option><option>2–3 days</option><option>4+ days</option></select></label>
+ <label><span>৳ &nbsp; BUDGET</span><select id="quickBudget"><option value="">Any budget</option><option>Budget</option><option>Comfort</option><option>Premium</option></select></label>
+ <button type="submit">⌕ &nbsp; Search</button>
+</form>
+<div class="hero-trust"><span>✓ &nbsp; LOCAL DESTINATION PICKS</span><span>◉ &nbsp; TRIP PLANNING TOOLS</span><span>✓ &nbsp; TRAVEL WITH CONFIDENCE</span></div>
+</section>
+<section class="section pale home-destinations"><div class="wrap"><div class="destinations-heading"><div><div class="eyebrow">TOP DESTINATIONS</div><h2>Popular Destinations</h2></div><a href="destinations.html">View all destinations&nbsp; →</a></div><div class="cards" id="homeFeatured"></div></div></section>
+<section class="section food-section"><div class="wrap"><div class="section-head"><div><div class="eyebrow light">A TASTE OF SYLHET</div><h2>Come hungry.<br><em>Leave happy.</em></h2></div><p>Discover comforting classics and bold local flavours that belong to Sylhet.</p></div><div class="food-grid" id="homeFoods"></div><p class="center-link"><a class="btn btn-light" href="food.html">Explore the food guide →</a></p></div></section>
+<section class="section pale"><div class="wrap feature-links"><a href="map.html"><span>01</span><b>Explore the map</b><small>Find destinations across the region</small>↗</a><a href="weather.html"><span>02</span><b>Check the weather</b><small>See current conditions before you go</small>↗</a><a href="planner.html"><span>03</span><b>Plan your journey</b><small>Build an itinerary and budget</small>↗</a></div></section>
+
+</main>
+<footer><div class="wrap footer-top"><a class="logo inverse" href="index.html"><span class="logo-icon">S<span>✦</span></span><span>SYLHET<small>EXPLORER</small></span></a><p>Discover thoughtfully. Travel meaningfully.<br>Made for the curious traveller.</p><div>
+<a href="destinations.html">Destinations</a><a href="food.html">Food guide</a><a href="planner.html">Trip planner</a><a href="contact.html">Contact</a><a href="admin.html">Admin</a>
+</div></div><div class="wrap footer-bottom">© 2026 Sylhet Explorer · Student Web Technology Project <span>Made with care in Bangladesh ♡</span></div></footer>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app-multipage.js"></script>
+</body></html>

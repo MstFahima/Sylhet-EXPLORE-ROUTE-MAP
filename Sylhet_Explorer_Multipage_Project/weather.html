@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#103d35">
+<meta name="description" content="Sylhet Explorer — discover destinations, local food and plan your Sylhet trip.">
+<title>Weather | Sylhet Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="multipage.css">
+</head>
+<body>
+<div class="topline">✦ &nbsp; DISCOVER THE GREEN HEART OF BANGLADESH <span>TRAVEL THOUGHTFULLY · EXPLORE SYLHET</span></div>
+<header class="header">
+ <a class="logo" href="index.html"><span class="logo-icon">S<span>✦</span></span><span>SYLHET<small>EXPLORER</small></span></a>
+ <button class="hamburger" id="hamburger" aria-label="Toggle menu">☰</button>
+ <nav id="nav">
+  <a href="index.html" data-nav="home">Home</a><a href="destinations.html" data-nav="destinations">Destinations</a>
+  <a href="food.html" data-nav="food">Local food</a><a href="map.html" data-nav="map">Map</a>
+  <a href="weather.html" data-nav="weather">Weather</a><a href="planner.html" data-nav="planner">Trip planner</a>
+  <a href="contact.html" data-nav="contact">Contact</a>
+ </nav>
+ <div class="head-actions"><a class="text-btn" href="saved.html">♡ Saved</a><a class="btn btn-small" href="account.html" id="accountLink">Sign in</a></div>
+</header>
+<main>
+
+<section class="page-banner weather-page-banner"><div class="wrap"><div class="eyebrow light">BEFORE YOU GO</div><h1>A little weather<br><em>wisdom.</em></h1><p>Check the latest available weather conditions for popular locations.</p></div></section>
+<section class="section pale"><div class="wrap weather-layout"><div><div class="eyebrow">PLAN WITH CONFIDENCE</div><h2>Know before<br><em>you go.</em></h2><p>Choose a location to view current weather information provided by Open-Meteo.</p><label class="field">Weather location<select id="weatherLocation"><option value="24.8949,91.8687">Sylhet City</option><option value="25.166,92.018">Jaflong</option><option value="25.005,91.981">Ratargul</option><option value="24.306,91.729">Sreemangal</option><option value="25.117,91.064">Tanguar Haor</option></select></label><button class="btn dark" id="refreshWeather">Refresh weather ↻</button></div>
+<div class="weather-card"><div class="weather-head"><span id="weatherPlaceName">SYLHET CITY, BANGLADESH</span><span class="live">● LIVE DATA</span></div><div class="weather-main"><div><strong id="temp">--°</strong><p id="condition">Loading conditions…</p></div><span id="weatherIcon">☀</span></div><div class="weather-stats"><div><small>FEELS LIKE</small><b id="feels">--°</b></div><div><small>WIND</small><b id="wind">-- km/h</b></div><div><small>HUMIDITY</small><b id="humidity">--%</b></div></div><small id="weatherUpdated"></small></div></div></section>
+
+</main>
+<footer><div class="wrap footer-top"><a class="logo inverse" href="index.html"><span class="logo-icon">S<span>✦</span></span><span>SYLHET<small>EXPLORER</small></span></a><p>Discover thoughtfully. Travel meaningfully.<br>Made for the curious traveller.</p><div>
+<a href="destinations.html">Destinations</a><a href="food.html">Food guide</a><a href="planner.html">Trip planner</a><a href="contact.html">Contact</a><a href="admin.html">Admin</a>
+</div></div><div class="wrap footer-bottom">© 2026 Sylhet Explorer · Student Web Technology Project <span>Made with care in Bangladesh ♡</span></div></footer>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app-multipage.js"></script>
+</body></html>
