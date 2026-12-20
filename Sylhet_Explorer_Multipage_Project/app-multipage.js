@@ -1,7 +1,7 @@
 // Sylhet Explorer multi-page application.
 // Add your Supabase Project URL and anon/public key below. Never use a service_role key here.
-const SUPABASE_URL = "";
-const SUPABASE_ANON_KEY = "";
+const SUPABASE_URL = "https://scpljjzfqnujbsbkioxt.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_phz8efb5oy9x_TC2Y-_f1Q_wKksOxxw";
 const supabaseReady = !!(window.supabase && SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.length > 20);
 const sb = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
