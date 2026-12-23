@@ -6,13 +6,13 @@ const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE
 
 // Shown only when the database cannot be reached, so public pages are never blank.
 const fallbackDestinations = [
-{id:"ratargul",name:"Ratargul Swamp Forest",category:"Nature",region:"Gowainghat",description:"Glide through a rare freshwater swamp forest surrounded by lush green trees.",best_time:"June to September for the flooded forest experience",nearby:"Gowainghat and local river routes",image_url:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=85",latitude:25.0142,longitude:91.9187,estimated_cost:900},
+{id:"ratargul",name:"Ratargul Swamp Forest",category:"Nature",region:"Gowainghat",description:"Glide through a rare freshwater swamp forest surrounded by lush green trees.",best_time:"June to September for the flooded forest experience",nearby:"Gowainghat and local river routes",image_url:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=85",latitude:25.005,longitude:91.981,estimated_cost:900},
 {id:"jaflong",name:"Jaflong",category:"Nature",region:"Gowainghat",description:"A scenic landscape of hills, river stones and the flowing Dawki River.",best_time:"October to April",nearby:"Dawki border area and tea gardens",image_url:"https://images.unsplash.com/photo-1643001607577-0a0332e79aab?auto=format&fit=crop&w=1200&q=85",latitude:25.166,longitude:92.018,estimated_cost:1200},
-{id:"bisanakandi",name:"Bisanakandi",category:"Water",region:"Gowainghat",description:"Where mountain streams meet clear water and layers of stone create a natural wonder.",best_time:"Monsoon season for flowing streams; check local conditions",nearby:"Gowainghat countryside",image_url:"https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1200&q=85",latitude:25.1695,longitude:91.8867,estimated_cost:1400},
-{id:"lalakhal",name:"Lalakhal",category:"Water",region:"Jaintiapur",description:"Take a boat ride across striking blue-green water framed by green hills.",best_time:"November to March for clearer water",nearby:"Jaintiapur",image_url:"https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=85",latitude:25.1048,longitude:92.177,estimated_cost:1100},
-{id:"malnicherra",name:"Malnicherra Tea Estate",category:"Nature",region:"Sylhet Sadar",description:"Wander through rolling tea gardens at one of the region's historic estates.",best_time:"Throughout the year; confirm visitor access locally",nearby:"Sylhet city",image_url:"https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?auto=format&fit=crop&w=1200&q=85",latitude:24.9293,longitude:91.8671,estimated_cost:500},
-{id:"shahjalal",name:"Hazrat Shahjalal Dargah",category:"Culture",region:"Sylhet City",description:"Visit the actual Hazrat Shahjalal Dargah complex in Sylhet, with its historic shrine buildings and courtyard.",best_time:"Throughout the year; be respectful of local customs",nearby:"Dargah Mahalla and Sylhet city centre",image_url:"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Hajrat_Shahjalal_Dargah%2C_Sylhet%2C_Bangladesh.jpg/960px-Hajrat_Shahjalal_Dargah%2C_Sylhet%2C_Bangladesh.jpg",latitude:24.9021,longitude:91.866,estimated_cost:300},
-{id:"tanguar",name:"Tanguar Haor",category:"Water",region:"Sunamganj",description:"Experience vast wetlands, migratory birds and peaceful boat journeys.",best_time:"Monsoon for water journeys; winter for migratory birds",nearby:"Sunamganj",image_url:"https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1200&q=85",latitude:25.14,longitude:91.0883,estimated_cost:2200},
+{id:"bisanakandi",name:"Bisanakandi",category:"Water",region:"Gowainghat",description:"Where mountain streams meet clear water and layers of stone create a natural wonder.",best_time:"Monsoon season for flowing streams; check local conditions",nearby:"Gowainghat countryside",image_url:"https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1200&q=85",latitude:25.184,longitude:91.876,estimated_cost:1400},
+{id:"lalakhal",name:"Lalakhal",category:"Water",region:"Jaintiapur",description:"Take a boat ride across striking blue-green water framed by green hills.",best_time:"November to March for clearer water",nearby:"Jaintiapur",image_url:"https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=85",latitude:25.122,longitude:92.126,estimated_cost:1100},
+{id:"malnicherra",name:"Malnicherra Tea Estate",category:"Nature",region:"Sylhet Sadar",description:"Wander through rolling tea gardens at one of the region's historic estates.",best_time:"Throughout the year; confirm visitor access locally",nearby:"Sylhet city",image_url:"https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?auto=format&fit=crop&w=1200&q=85",latitude:24.899,longitude:91.878,estimated_cost:500},
+{id:"shahjalal",name:"Hazrat Shahjalal Dargah",category:"Culture",region:"Sylhet City",description:"Visit the actual Hazrat Shahjalal Dargah complex in Sylhet, with its historic shrine buildings and courtyard.",best_time:"Throughout the year; be respectful of local customs",nearby:"Dargah Mahalla and Sylhet city centre",image_url:"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Hajrat_Shahjalal_Dargah%2C_Sylhet%2C_Bangladesh.jpg/960px-Hajrat_Shahjalal_Dargah%2C_Sylhet%2C_Bangladesh.jpg",latitude:24.894,longitude:91.868,estimated_cost:300},
+{id:"tanguar",name:"Tanguar Haor",category:"Water",region:"Sunamganj",description:"Experience vast wetlands, migratory birds and peaceful boat journeys.",best_time:"Monsoon for water journeys; winter for migratory birds",nearby:"Sunamganj",image_url:"https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1200&q=85",latitude:25.117,longitude:91.064,estimated_cost:2200},
 {id:"sreemangal",name:"Sreemangal Tea Country",category:"Nature",region:"Moulvibazar",description:"Explore green tea slopes, forest trails and the quiet beauty of the countryside.",best_time:"October to March",nearby:"Lawachara National Park and tea estates",image_url:"https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?auto=format&fit=crop&w=1200&q=85",latitude:24.306,longitude:91.729,estimated_cost:1800}
 ];
 const fallbackFoods = [
@@ -190,37 +190,30 @@ function initDestinationDetail() {
   }
   document.title = `${d.name} | Sylhet Explorer`;
   const id = encodeURIComponent(d.id);
-  root.innerHTML = `<div class="detail-hero"><img src="${esc(d.image_url)}" alt="${esc(d.name)}"><div class="detail-copy"><div class="eyebrow">${esc(d.category)} · ${esc(d.region)}</div><h1>${esc(d.name)}</h1><p>${esc(d.description)}</p><div class="detail-facts"><div class="detail-fact"><b>Best time to visit</b>${esc(d.best_time || "Check locally")}</div><div class="detail-fact"><b>Nearby attractions</b>${esc(d.nearby || d.region)}</div><div class="detail-fact"><b>Indicative cost</b>${money(d.estimated_cost)} per traveller</div><div class="detail-fact"><b>Location</b>${esc(d.region)}, Sylhet Division</div>${hasLocation(d) ? `<div class="detail-fact"><b>Coordinates</b>${Number(d.latitude).toFixed(4)}° N, ${Number(d.longitude).toFixed(4)}° E</div>` : ""}<div class="detail-fact"><b>Google Maps</b><a href="${esc(googleUrl(d))}" target="_blank" rel="noopener">Open location ↗</a></div></div><a class="btn" href="planner.html?add=${id}">Add to a trip plan →</a> <button class="outline-btn heart-text" type="button" data-fav="${esc(d.id)}"></button> <a class="underlink" href="map.html?place=${id}">View map →</a></div></div><div class="section-head detail-more"><div><div class="eyebrow">KEEP EXPLORING</div><h2>More places to <em>discover.</em></h2></div><a href="destinations.html">All destinations ↗</a></div><div class="cards">${destinations.filter(x => x !== d).slice(0, 3).map(cardHtml).join("")}</div>`;
+  root.innerHTML = `<div class="detail-hero"><img src="${esc(d.image_url)}" alt="${esc(d.name)}"><div class="detail-copy"><div class="eyebrow">${esc(d.category)} · ${esc(d.region)}</div><h1>${esc(d.name)}</h1><p>${esc(d.description)}</p><div class="detail-facts"><div class="detail-fact"><b>Best time to visit</b>${esc(d.best_time || "Check locally")}</div><div class="detail-fact"><b>Nearby attractions</b>${esc(d.nearby || d.region)}</div><div class="detail-fact"><b>Indicative cost</b>${money(d.estimated_cost)} per traveller</div><div class="detail-fact"><b>Location</b>${esc(d.region)}, Sylhet Division</div></div><a class="btn" href="planner.html?add=${id}">Add to a trip plan →</a> <button class="outline-btn heart-text" type="button" data-fav="${esc(d.id)}"></button> <a class="underlink" href="map.html?place=${id}">View map →</a></div></div><div class="section-head detail-more"><div><div class="eyebrow">KEEP EXPLORING</div><h2>More places to <em>discover.</em></h2></div><a href="destinations.html">All destinations ↗</a></div><div class="cards">${destinations.filter(x => x !== d).slice(0, 3).map(cardHtml).join("")}</div>`;
   root.querySelectorAll("[data-fav]").forEach(paintHeart);
 }
-// Google searches by name. Names it does not know as a place need a different search text here.
-const googleNames = { "Sreemangal Tea Country": "Sreemangal" };
-const googleUrl = d => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent([googleNames[d.name] || d.name, d.region, "Sylhet Division, Bangladesh"].filter(Boolean).join(", "));
-const hasLocation = d => d.latitude != null && d.longitude != null;
 function initMap() {
-  if (!window.L) { $("map").textContent = "The map could not be loaded. Check your internet connection."; return; }
-  const places = destinations.filter(hasLocation), markers = {};
-  const map = L.map("map", { scrollWheelZoom: false }).setView([24.9, 91.85], 9);
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
-  const select = d => {
-    $("googleLink").href = googleUrl(d);
-    $("googleLink").hidden = false;
+  // Google's embed needs no API key. It shows one place at a time, searched by name.
+  // Names Google does not know as a place need a different search text here.
+  const searchNames = { "Sreemangal Tea Country": "Sreemangal" };
+  const search = d => [searchNames[d.name] || d.name, d.region, "Sylhet Division, Bangladesh"].filter(Boolean).join(", ");
+  // Replacing the frame's address this way keeps the browser's Back button working.
+  const load = (query, zoom) => $("map").contentWindow.location.replace(`https://www.google.com/maps?q=${encodeURIComponent(query)}&z=${zoom}&output=embed`);
+  const show = d => {
+    load(search(d), 13);
+    $("mapDirections").href = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(search(d));
+    $("mapDirections").hidden = false;
     document.querySelectorAll("[data-map]").forEach(b => b.classList.toggle("active", b.dataset.map === String(d.id)));
   };
-  places.forEach(d => {
-    markers[d.id] = L.marker([d.latitude, d.longitude], { title: d.name, alt: d.name }).addTo(map)
-      .bindPopup(`<b>${esc(d.name)}</b><br>${esc(d.region)}<br><a href="destination.html?id=${encodeURIComponent(d.id)}">View details</a> · <a href="${esc(googleUrl(d))}" target="_blank" rel="noopener">Google Maps ↗</a>`)
-      .on("popupopen", () => select(d));
-  });
-  const show = d => { map.setView([d.latitude, d.longitude], 12); markers[d.id].openPopup(); };
-  $("mapPlaces").innerHTML = places.map(d => `<button class="map-place" type="button" data-map="${esc(d.id)}">${esc(d.name)} <span>↗</span></button>`).join("");
+  $("mapPlaces").innerHTML = destinations.map(d => `<button class="map-place" type="button" data-map="${esc(d.id)}">${esc(d.name)} <span>↗</span></button>`).join("");
   $("mapPlaces").addEventListener("click", e => {
     const b = e.target.closest("[data-map]");
     if (b) show(findDestination(b.dataset.map));
   });
   const wanted = findDestination(param("place"));
-  if (wanted && markers[wanted.id]) show(wanted);
-  else if (places.length) map.fitBounds(places.map(d => [d.latitude, d.longitude]), { padding: [40, 40] });
+  if (wanted) show(wanted);
+  else load("Sylhet Division, Bangladesh", 8);
 }
 function initWeather() {
   $("weatherLocation").insertAdjacentHTML("beforeend", destinations.filter(d => d.latitude != null && d.longitude != null).map(d => `<option value="${esc(d.latitude)},${esc(d.longitude)}">${esc(d.name)}</option>`).join(""));
