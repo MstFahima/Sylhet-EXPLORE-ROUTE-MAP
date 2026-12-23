@@ -7,7 +7,6 @@
 <title>Explore Map | Sylhet Explorer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="multipage.css">
 </head>
@@ -27,13 +26,13 @@
 <main>
 
 <section class="page-banner map-page-banner"><div class="wrap"><div class="eyebrow light">FIND YOUR WAY</div><h1>Sylhet, <em>on the map.</em></h1><p>Explore the location of each destination and choose where to go next.</p></div></section>
-<section class="section"><div class="wrap"><div class="map-layout"><div id="map"></div><aside><span class="eyebrow">EXPLORE THE REGION</span><h3>Where will<br>you go first?</h3><p>Choose a destination to locate it on the map.</p><div id="mapPlaces"></div><small>Map data © OpenStreetMap contributors</small></aside></div></div></section>
+<section class="section"><div class="wrap"><div class="map-layout"><iframe id="map" title="Google map of the selected destination" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe><aside><span class="eyebrow">EXPLORE THE REGION</span><h3>Where will<br>you go first?</h3><p>Choose a destination to locate it on the map.</p><div id="mapPlaces"></div><a class="btn full map-directions" id="mapDirections" target="_blank" rel="noopener" hidden>Get directions ↗</a></aside></div></div></section>
 
 </main>
 <footer><div class="wrap footer-top"><a class="logo inverse" href="index.html"><span class="logo-icon">S<span>✦</span></span><span>SYLHET<small>EXPLORER</small></span></a><p>Discover thoughtfully. Travel meaningfully.<br>Made for the curious traveller.</p><div>
 <a href="destinations.html">Destinations</a><a href="food.html">Food guide</a><a href="planner.html">Trip planner</a><a href="contact.html">Contact</a><a href="admin.html">Admin</a>
 </div></div><div class="wrap footer-bottom">© 2026 Sylhet Explorer · Student Web Technology Project <span>Made with care in Bangladesh ♡</span></div></footer>
 <div class="toast" id="toast"></div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="app-multipage.js"></script>
 </body></html>

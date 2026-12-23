@@ -556,3 +556,6 @@ body .page-banner.destinations-banner p{color:#f0f8fb;max-width:620px}
 .saved-card h3{font-size:14px;margin:12px 13px 7px}
 .saved-card a{margin:0 13px;color:var(--travel-blue);font-weight:600}
 .saved-card p{margin:12px 13px}
+iframe#map{display:block;width:100%;border:0}
+.map-place.active{color:var(--travel-blue);font-weight:700}
+.map-directions{display:block;text-align:center;margin-top:14px}

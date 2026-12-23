@@ -7,7 +7,7 @@ A responsive tourism and travel-planning website for Sylhet, Bangladesh. This ve
 - `destinations.html` — Searchable and filterable destination directory
 - `destination.html?id=...` — Individual destination detail page
 - `food.html` — Sylheti food guide
-- `map.html` — Leaflet map with destination markers
+- `map.html` — Google map of each destination, with directions
 - `weather.html` — Current weather from Open-Meteo
 - `planner.html` — Itinerary and estimated cost calculator
 - `saved.html` — Saved destinations and trips
@@ -39,7 +39,7 @@ The project URL and publishable key are already set at the top of `app-multipage
 - Destinations, foods, favourites, trips, contact messages and accounts are stored in Supabase. Row-level security limits trips and favourites to their owner and admin changes to administrators.
 - If the database cannot be reached, public pages show the built-in guide from `app-multipage.js` with a message.
 - Trips saved while signed out stay in that browser. After signing in, use "Move these to my account" on the Saved page.
-- Weather uses Open-Meteo; map tiles use OpenStreetMap through Leaflet. Both need an internet connection.
+- Weather uses Open-Meteo; the map uses the Google Maps embed (no API key). Both need an internet connection.
 - Estimated trip costs are illustrative and not live quotes.
 
 ## Visual design update

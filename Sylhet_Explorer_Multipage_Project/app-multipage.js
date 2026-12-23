@@ -194,19 +194,26 @@ function initDestinationDetail() {
   root.querySelectorAll("[data-fav]").forEach(paintHeart);
 }
 function initMap() {
-  if (!window.L) { $("map").textContent = "The map could not be loaded. Check your internet connection."; return; }
-  const places = destinations.filter(d => d.latitude != null && d.longitude != null), markers = {};
-  const map = L.map("map", { scrollWheelZoom: false }).setView([24.9, 91.85], 9);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
-  places.forEach(d => { markers[d.id] = L.marker([d.latitude, d.longitude]).addTo(map).bindPopup(`<b>${esc(d.name)}</b><br><a href="destination.html?id=${encodeURIComponent(d.id)}">View details</a>`); });
-  const show = d => { map.setView([d.latitude, d.longitude], 12); markers[d.id].openPopup(); };
-  $("mapPlaces").innerHTML = places.map(d => `<button class="map-place" data-map="${esc(d.id)}">${esc(d.name)} <span>↗</span></button>`).join("");
+  // Google's embed needs no API key. It shows one place at a time, searched by name.
+  // Names Google does not know as a place need a different search text here.
+  const searchNames = { "Sreemangal Tea Country": "Sreemangal" };
+  const search = d => [searchNames[d.name] || d.name, d.region, "Sylhet Division, Bangladesh"].filter(Boolean).join(", ");
+  // Replacing the frame's address this way keeps the browser's Back button working.
+  const load = (query, zoom) => $("map").contentWindow.location.replace(`https://www.google.com/maps?q=${encodeURIComponent(query)}&z=${zoom}&output=embed`);
+  const show = d => {
+    load(search(d), 13);
+    $("mapDirections").href = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(search(d));
+    $("mapDirections").hidden = false;
+    document.querySelectorAll("[data-map]").forEach(b => b.classList.toggle("active", b.dataset.map === String(d.id)));
+  };
+  $("mapPlaces").innerHTML = destinations.map(d => `<button class="map-place" type="button" data-map="${esc(d.id)}">${esc(d.name)} <span>↗</span></button>`).join("");
   $("mapPlaces").addEventListener("click", e => {
     const b = e.target.closest("[data-map]");
-    if (b) show(places.find(d => String(d.id) === b.dataset.map));
+    if (b) show(findDestination(b.dataset.map));
   });
   const wanted = findDestination(param("place"));
-  if (wanted && markers[wanted.id]) show(wanted);
+  if (wanted) show(wanted);
+  else load("Sylhet Division, Bangladesh", 8);
 }
 function initWeather() {
   $("weatherLocation").insertAdjacentHTML("beforeend", destinations.filter(d => d.latitude != null && d.longitude != null).map(d => `<option value="${esc(d.latitude)},${esc(d.longitude)}">${esc(d.name)}</option>`).join(""));
