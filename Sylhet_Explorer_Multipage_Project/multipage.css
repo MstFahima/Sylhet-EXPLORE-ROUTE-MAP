@@ -556,6 +556,26 @@ body .page-banner.destinations-banner p{color:#f0f8fb;max-width:620px}
 .saved-card h3{font-size:14px;margin:12px 13px 7px}
 .saved-card a{margin:0 13px;color:var(--travel-blue);font-weight:600}
 .saved-card p{margin:12px 13px}
-iframe#map{display:block;width:100%;border:0}
 .map-place.active{color:var(--travel-blue);font-weight:700}
 .map-directions{display:block;text-align:center;margin-top:14px}
+.intro-grid p+p{margin-top:14px}
+
+/* Destination detail and home quick links layout */
+.detail-hero{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;margin-bottom:56px}
+.detail-hero img{display:block;width:100%;height:440px;object-fit:cover}
+.detail-hero>*{min-width:0}
+.detail-copy h1{margin:12px 0}
+.detail-copy>p{line-height:1.8;color:#5d727f}
+.detail-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+.detail-fact a{color:var(--travel-blue);font-weight:700}
+.detail-copy .underlink{border-color:var(--travel-blue);color:var(--travel-blue);margin-left:8px}
+.feature-links{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feature-links a{display:flex;flex-direction:column;gap:9px;padding:24px;color:var(--travel-blue)}
+.feature-links a small{color:#748691;font-size:11px}
+.hero-trust{color:#37728f;text-shadow:none}
+@media(max-width:700px){
+ .detail-hero,.feature-links{grid-template-columns:1fr}
+ .detail-hero{gap:26px}
+ .detail-hero img{height:270px;width:calc(100% - 10px)}
+}
+.food-section .eyebrow.light{color:#d9f3ff}

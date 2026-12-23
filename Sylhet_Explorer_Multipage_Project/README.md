@@ -7,7 +7,7 @@ A responsive tourism and travel-planning website for Sylhet, Bangladesh. This ve
 - `destinations.html` — Searchable and filterable destination directory
 - `destination.html?id=...` — Individual destination detail page
 - `food.html` — Sylheti food guide
-- `map.html` — Google map of each destination, with directions
+- `map.html` — Leaflet map with a marker and popup for every destination, plus Google Maps links
 - `weather.html` — Current weather from Open-Meteo
 - `planner.html` — Itinerary and estimated cost calculator
 - `saved.html` — Saved destinations and trips
@@ -28,18 +28,22 @@ You can also use the VS Code Live Server extension. Do not open pages as `file:/
 ## Supabase setup
 The project URL and publishable key are already set at the top of `app-multipage.js`.
 
-1. In the Supabase SQL Editor run `supabase/schema.sql` (skip if already done), then `supabase/update-01.sql`.
+1. In the Supabase SQL Editor run `supabase/schema.sql` (skip if already done), then `supabase/update-01.sql` and `supabase/update-02.sql`.
 2. In Authentication → URL Configuration, set the Site URL to where the site runs (for example `http://localhost:8000`) and add `http://localhost:8000/**` to the Redirect URLs. Do the same for your deployed domain.
 3. Emails: Supabase's built-in email service is for testing only. It has a very low hourly limit and may deliver only to members of your Supabase team. For real visitors set up custom SMTP. For a classroom demo you can instead turn off "Confirm email" in the Email provider settings; password reset still needs working email.
 4. Register an account on the site, then make it an administrator in the SQL Editor:
    `update public.profiles set role = 'admin' where email = 'you@example.com';`
 5. Never put a Supabase service-role / secret key in frontend code.
 
+## Deploy on Netlify
+1. Push to GitHub. In Netlify choose **Add new site → Import an existing project** and select the repository. `netlify.toml` in the repository root already points Netlify at this folder; there is no build command.
+2. In Supabase, Authentication → URL Configuration, set the Site URL to your Netlify address and add `https://YOUR-SITE.netlify.app/**` to the Redirect URLs.
+
 ## Notes
 - Destinations, foods, favourites, trips, contact messages and accounts are stored in Supabase. Row-level security limits trips and favourites to their owner and admin changes to administrators.
 - If the database cannot be reached, public pages show the built-in guide from `app-multipage.js` with a message.
 - Trips saved while signed out stay in that browser. After signing in, use "Move these to my account" on the Saved page.
-- Weather uses Open-Meteo; the map uses the Google Maps embed (no API key). Both need an internet connection.
+- Weather uses Open-Meteo; the map uses Leaflet with OpenStreetMap. Both need an internet connection.
 - Estimated trip costs are illustrative and not live quotes.
 
 ## Visual design update

@@ -1,0 +1,3 @@
+# The website is plain HTML, CSS and JavaScript, so there is no build step.
+[build]
+  publish = "Sylhet_Explorer_Multipage_Project"
