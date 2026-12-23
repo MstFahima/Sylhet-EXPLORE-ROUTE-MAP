@@ -11,9 +11,11 @@ A responsive tourism and travel-planning website for Sylhet, Bangladesh. This ve
 - `weather.html` — Current weather from Open-Meteo
 - `planner.html` — Itinerary and estimated cost calculator
 - `saved.html` — Saved destinations and trips
-- `account.html` — Sign in / registration
+- `signin.html` / `register.html` — Sign in and registration
+- `forgot-password.html` / `reset-password.html` — Password recovery by email
+- `account.html` — Profile, password change and sign out (signed-in users)
 - `contact.html` — Contact form
-- `admin.html` — Admin content management starter page
+- `admin.html` — Admin: add, edit and delete destinations and foods; review messages
 
 ## Run locally
 1. Extract the ZIP.
@@ -24,21 +26,21 @@ A responsive tourism and travel-planning website for Sylhet, Bangladesh. This ve
 You can also use the VS Code Live Server extension. Do not open pages as `file://` when testing API or authentication features.
 
 ## Supabase setup
-1. Create a Supabase project.
-2. Open `supabase/schema.sql` in the Supabase SQL Editor and run it.
-3. In `app-multipage.js`, add your Supabase Project URL and anon/public key to `SUPABASE_URL` and `SUPABASE_ANON_KEY`.
-4. Configure your Supabase Auth site URL and redirect URLs for local development and your deployed domain.
-5. Register an account. To grant admin access to your own account, run this in Supabase SQL Editor after registration (replace the email):
+The project URL and publishable key are already set at the top of `app-multipage.js`.
+
+1. In the Supabase SQL Editor run `supabase/schema.sql` (skip if already done), then `supabase/update-01.sql`.
+2. In Authentication → URL Configuration, set the Site URL to where the site runs (for example `http://localhost:8000`) and add `http://localhost:8000/**` to the Redirect URLs. Do the same for your deployed domain.
+3. Emails: Supabase's built-in email service is for testing only. It has a very low hourly limit and may deliver only to members of your Supabase team. For real visitors set up custom SMTP. For a classroom demo you can instead turn off "Confirm email" in the Email provider settings; password reset still needs working email.
+4. Register an account on the site, then make it an administrator in the SQL Editor:
    `update public.profiles set role = 'admin' where email = 'you@example.com';`
-6. Never put a Supabase service-role key in frontend code.
+5. Never put a Supabase service-role / secret key in frontend code.
 
 ## Notes
-- Supabase is optional for previewing the public pages. The destination, food, map, weather and basic trip calculator pages work without it.
-- Weather needs an internet connection and uses the Open-Meteo API.
-- Map tiles use OpenStreetMap through Leaflet.
-- When Supabase is not configured, submitted contact messages and draft trip saves are kept only in the current browser's local storage; this is demo behaviour, not cross-device storage.
+- Destinations, foods, favourites, trips, contact messages and accounts are stored in Supabase. Row-level security limits trips and favourites to their owner and admin changes to administrators.
+- If the database cannot be reached, public pages show the built-in guide from `app-multipage.js` with a message.
+- Trips saved while signed out stay in that browser. After signing in, use "Move these to my account" on the Saved page.
+- Weather uses Open-Meteo; map tiles use OpenStreetMap through Leaflet. Both need an internet connection.
 - Estimated trip costs are illustrative and not live quotes.
-- The included admin page is a protected starter workflow; configure Supabase policies and verify all CRUD operations before production use.
 
 ## Visual design update
 The homepage now uses a travel-discovery layout inspired by the supplied reference: bright white navigation, ocean-blue photo hero, orange search button, multi-field trip search and a five-card featured destinations row. The selected duration and budget are carried into the trip planner as initial preferences.
