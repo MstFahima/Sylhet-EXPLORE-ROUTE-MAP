@@ -580,3 +580,8 @@ iframe#map{display:block;width:100%;border:0}
 .food-dialog a{display:inline-block;margin-top:12px;font-weight:700;text-decoration:underline}
 .food-close{position:absolute;right:10px;top:10px;border:0;border-radius:50%;width:34px;height:34px;background:#fff;font-size:22px}
 @media(max-width:650px){.featured-food{grid-template-columns:1fr}.featured-food img{height:200px}}
+
+/* ---------- District guide ---------- */
+.local-food{margin:26px 0;padding:20px;background:#eef7fa;border-left:4px solid #07547f;line-height:1.7}
+.local-food h3{margin:0 0 8px}
+.local-food a{text-decoration:underline;font-weight:700}
