@@ -608,3 +608,74 @@ document.addEventListener("error", e => {
   img.src = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><rect width="400" height="260" fill="#07547f"/><path d="M0 260 130 110l70 80 60-60 140 130z" fill="#42b7d2"/></svg>');
 }, true);
 document.addEventListener("DOMContentLoaded", boot);
+
+/* ---------- Food page: search, filter, details, places ---------- */
+// Keys must match the food names. Supabase can replace this object later.
+const FOOD_INFO = {
+  "Seven-layer tea": { category: "Drinks", area: "Sreemangal", place: "Sreemangal Tea Country",
+    made: "Different teas, milk, sugar and spices. The exact recipe is closely kept.",
+    about: "Each layer has its own colour and taste. It became famous through Sreemangal's tea cabins." },
+  "Shatkora beef": { category: "Traditional", area: "Sylhet", place: "Hazrat Shahjalal Dargah",
+    made: "Beef, shatkora peel, onion, garlic, ginger and spices.",
+    about: "Shatkora, a citrus fruit of the region, gives the curry its sharp, slightly bitter aroma." },
+  "Akni": { category: "Traditional", area: "Sylhet", place: "Hazrat Shahjalal Dargah",
+    made: "Aromatic rice, meat, ghee or oil and whole spices.",
+    about: "A Sylheti favourite, especially at iftar during Ramadan." },
+  "Pitha": { category: "Snacks & sweets", area: "Across the Sylhet region",
+    made: "Rice flour or sticky rice, often with coconut or jaggery.",
+    about: "Made at home for winter and festivals. Chunga pitha is cooked inside bamboo." },
+  "Local citrus": { category: "Fruits", area: "Sylhet's hilly areas",
+    made: "Fresh fruit such as shatkora and Sylheti lemons.",
+    about: "The region's citrus is used in curries, pickles and drinks." },
+  "Tea garden snacks": { category: "Snacks & sweets", area: "Tea garden areas", place: "Malnicherra Tea Estate",
+    made: "Tea with simple local snacks; choices differ from stall to stall.",
+    about: "A relaxed break during a tea garden visit." }
+};
+const foodInfo = f => {
+  const d = FOOD_INFO[f.name] || {};
+  return { category: f.category || d.category || "Other", area: f.area || d.area || "Sylhet",
+    made: f.made || d.made, about: f.about || d.about, place: f.place || d.place };
+};
+function foodPlaceLink(info) {
+  const d = info.place && destinations.find(x => x.name === info.place);
+  return d ? `<a href="destination.html?id=${encodeURIComponent(d.id)}">Visit ${esc(d.name)}</a>` : "";
+}
+function showFood(f) {
+  const i = foodInfo(f), box = $("foodDialog");
+  box.innerHTML = `<button type="button" class="food-close" aria-label="Close">×</button><img src="${esc(f.image_url)}" alt="${esc(f.name)}"><div><h2 id="foodDialogTitle">${esc(f.name)}</h2><p>${esc(f.description)}</p>${i.made ? `<h4>What goes in it</h4><p>${esc(i.made)}</p>` : ""}${i.about ? `<h4>Why it is loved</h4><p>${esc(i.about)}</p>` : ""}<h4>Area</h4><p>${esc(i.area)}</p>${foodPlaceLink(i)}</div>`;
+  box.querySelector(".food-close").onclick = () => box.close();
+  box.showModal();
+}
+function initFoodPage() {
+  // Older food.html without the new sections: show the plain list.
+  if (!$("foodSearch")) { renderFoods("foodCards", foods); return; }
+  let category = "All";
+  const categories = ["All", ...new Set(foods.map(f => foodInfo(f).category))];
+  const button = f => `<button type="button" class="btn btn-small" data-food="${foods.indexOf(f)}">View details</button>`;
+  const draw = () => {
+    const q = $("foodSearch").value.toLowerCase().trim();
+    const list = foods.filter(f => (category === "All" || foodInfo(f).category === category) && `${f.name} ${f.description || ""}`.toLowerCase().includes(q));
+    $("foodCards").innerHTML = list.map(f => `<article class="food-card"><img loading="lazy" src="${esc(f.image_url)}" alt="${esc(f.name)}"><div><h3>${esc(f.name)}</h3><p>${esc(f.description)}</p>${button(f)}</div></article>`).join("");
+    $("foodCount").textContent = list.length ? `${list.length} foods` : "No food found. Try another name or category.";
+    $("foodFilters").innerHTML = categories.map(c => `<button type="button" class="filter${c === category ? " active" : ""}" aria-pressed="${c === category}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+  };
+  const star = foods[new Date().getMonth() % foods.length];
+  if (star) $("featuredFood").innerHTML = `<img src="${esc(star.image_url)}" alt="${esc(star.name)}"><div><h2>Taste of the month: ${esc(star.name)}</h2><p>${esc(star.description)}</p>${button(star)}</div>`;
+  $("foodPlaces").innerHTML = foods.map(f => { const link = foodPlaceLink(foodInfo(f)); return link ? `<p><b>${esc(f.name)}</b>${link}</p>` : ""; }).join("");
+  $("foodSearch").addEventListener("input", draw);
+  $("foodFilters").addEventListener("click", e => {
+    const b = e.target.closest("[data-cat]");
+    if (b) { category = b.dataset.cat; draw(); }
+  });
+  document.querySelector(".food-section").addEventListener("click", e => {
+    const b = e.target.closest("[data-food]");
+    if (b) showFood(foods[b.dataset.food]);
+  });
+  draw();
+}
+
+// Turn on the new food page without editing the code above.
+PAGES.food = [true, true, initFoodPage];
+// Admin fields for the five new Supabase columns in "foods".
+ADMIN_FIELDS.foods.push(["category", "Category", "optional"], ["area", "Area", "optional"], ["made", "Ingredients", "optional"], ["about", "About", "optional"], ["place", "Destination name", "optional"]);
+/* ---------- End of food page additions ---------- */

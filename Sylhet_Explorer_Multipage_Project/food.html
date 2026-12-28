@@ -27,7 +27,16 @@
 <main>
 
 <section class="page-banner food-banner food-page-banner"><div class="wrap"><div class="eyebrow light">A TASTE OF SYLHET</div><h1>Come hungry.<br><em>Leave happy.</em></h1><p>Explore local flavours, traditional dishes and memorable tea experiences.</p></div></section>
-<section class="section food-section"><div class="wrap"><div class="food-grid food-page-grid" id="foodCards"></div></div></section>
+<section class="section food-section"><div class="wrap">
+<!-- NEW FOOD FEATURES START -->
+<div id="featuredFood" class="featured-food"></div>
+<div class="food-tools"><input id="foodSearch" type="search" placeholder="Search local food…" aria-label="Search local food"><div id="foodFilters" class="food-filters"></div></div>
+<p id="foodCount" role="status"></p>
+<div class="food-grid food-page-grid" id="foodCards"></div>
+<div class="food-places"><h2>Food and places</h2><div id="foodPlaces"></div></div>
+<dialog id="foodDialog" class="food-dialog" aria-labelledby="foodDialogTitle"></dialog>
+<!-- NEW FOOD FEATURES END -->
+</div></section>
 
 </main>
 <footer><div class="wrap footer-top"><a class="logo inverse" href="index.html"><span class="logo-icon">S<span>✦</span></span><span>SYLHET<small>EXPLORER</small></span></a><p>Discover thoughtfully. Travel meaningfully.<br>Made for the curious traveller.</p><div>
