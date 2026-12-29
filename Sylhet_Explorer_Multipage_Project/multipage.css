@@ -600,3 +600,7 @@ iframe#map{display:block;width:100%;border:0}
         height: 55px;
     }
 }
+
+/* The logo has dark lettering, so it needs a light background in the dark footer */
+.logo.inverse .site-logo{background:#fff;border-radius:8px;padding:4px 8px}
+.map-locate{margin-top:16px}

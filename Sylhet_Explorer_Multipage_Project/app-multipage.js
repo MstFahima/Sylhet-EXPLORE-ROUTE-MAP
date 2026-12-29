@@ -200,9 +200,16 @@ function initMap() {
   const search = d => [searchNames[d.name] || d.name, d.region, "Sylhet Division, Bangladesh"].filter(Boolean).join(", ");
   // Replacing the frame's address this way keeps the browser's Back button working.
   const load = (query, zoom) => $("map").contentWindow.location.replace(`https://www.google.com/maps?q=${encodeURIComponent(query)}&z=${zoom}&output=embed`);
+  // Always send a starting point. Without one, Google guesses it from the internet
+  // connection, which in Bangladesh is often Dhaka.
+  let origin = "Sylhet, Bangladesh", selected = null;
+  const setDirections = d => {
+    $("mapDirections").href = "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(origin) + "&destination=" + encodeURIComponent(search(d));
+  };
   const show = d => {
+    selected = d;
     load(search(d), 13);
-    $("mapDirections").href = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(search(d));
+    setDirections(d);
     $("mapDirections").hidden = false;
     document.querySelectorAll("[data-map]").forEach(b => b.classList.toggle("active", b.dataset.map === String(d.id)));
   };
@@ -210,6 +217,28 @@ function initMap() {
   $("mapPlaces").addEventListener("click", e => {
     const b = e.target.closest("[data-map]");
     if (b) show(findDestination(b.dataset.map));
+  });
+  const locate = $("useLocation");
+  setStatus("locationStatus", "Directions start from Sylhet city.", true);
+  locate.onclick = () => busy(locate, async () => {
+    setStatus("locationStatus", "Finding your location…", true);
+    try {
+      if (!navigator.geolocation) throw new Error("not supported");
+      const { coords } = await new Promise((resolve, reject) => navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: true, timeout: 15000 }));
+      // Computers without GPS may only report the city of the internet provider.
+      if (coords.accuracy > 5000) {
+        setStatus("locationStatus", `Your device only gave a rough guess (within ${Math.round(coords.accuracy / 1000)} km), so directions still start from Sylhet city. Try a phone with GPS and Wi-Fi on.`);
+        return;
+      }
+      origin = `${coords.latitude},${coords.longitude}`;
+      if (selected) setDirections(selected);
+      else load(origin, 15);
+      setStatus("locationStatus", `Directions now start from your location (accurate to about ${Math.round(coords.accuracy)} m).`, true);
+    } catch (error) {
+      setStatus("locationStatus", error.code === 1
+        ? "Location is blocked. Allow it for this site in your browser, then try again. Directions start from Sylhet city."
+        : "Your location could not be found. Directions start from Sylhet city.");
+    }
   });
   const wanted = findDestination(param("place"));
   if (wanted) show(wanted);
@@ -233,7 +262,7 @@ function initWeather() {
       $("humidity").textContent = c.relative_humidity_2m + "%";
       $("condition").textContent = c.precipitation > 0 ? "Rain or showers possible" : (c.is_day ? "Daytime conditions" : "Night-time conditions");
       $("weatherIcon").textContent = c.precipitation > 0 ? "☂" : (c.is_day ? "☀" : "☾");
-      $("weatherUpdated").textContent = "Updated: " + c.time.replace("T", " ") + " · Asia/Dhaka";
+      $("weatherUpdated").textContent = "Updated: " + c.time.replace("T", " ") + " (Bangladesh time)";
     } catch (error) {
       if (request !== latest) return;
       ["temp", "feels"].forEach(id => { $(id).textContent = "--°"; });
