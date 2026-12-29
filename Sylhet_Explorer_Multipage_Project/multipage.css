@@ -1,6 +1,6 @@
 /* Sylhet Explorer — visual system tuned to the supplied reference screenshot */
 :root{
- --forest:#073b32; --forest-2:#125e4f; --forest-3:#1b594a;
+ --forest:#073b32; --forest-2:#104b3f; --forest-3:#1b594a;
  --lime:#d2e89a; --lime-2:#c6df83; --cream:#fffef9; --paper:#f3f5ee;
  --ink:#123d34; --muted:#718078; --line:#e4e9df;
 }
@@ -580,3 +580,8 @@ iframe#map{display:block;width:100%;border:0}
 .food-dialog a{display:inline-block;margin-top:12px;font-weight:700;text-decoration:underline}
 .food-close{position:absolute;right:10px;top:10px;border:0;border-radius:50%;width:34px;height:34px;background:#fff;font-size:22px}
 @media(max-width:650px){.featured-food{grid-template-columns:1fr}.featured-food img{height:200px}}
+
+/* ---------- District guide ---------- */
+.local-food{margin:26px 0;padding:20px;background:#eef7fa;border-left:4px solid #07547f;line-height:1.7}
+.local-food h3{margin:0 0 8px}
+.local-food a{text-decoration:underline;font-weight:700}
