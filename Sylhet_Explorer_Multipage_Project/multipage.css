@@ -585,3 +585,18 @@ iframe#map{display:block;width:100%;border:0}
 .local-food{margin:26px 0;padding:20px;background:#eef7fa;border-left:4px solid #07547f;line-height:1.7}
 .local-food h3{margin:0 0 8px}
 .local-food a{text-decoration:underline;font-weight:700}
+/* Shared logo for all pages */
+.site-logo {
+    display: block;
+    width: 170px;
+    height: 65px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+@media (max-width: 700px) {
+    .site-logo {
+        width: 135px;
+        height: 55px;
+    }
+}
