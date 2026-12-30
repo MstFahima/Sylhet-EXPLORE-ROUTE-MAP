@@ -6,25 +6,25 @@ const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE
 
 // Shown only when the database cannot be reached, so public pages are never blank.
 const fallbackDestinations = [
-{id:"ratargul",name:"Ratargul Swamp Forest",category:"Nature",region:"Gowainghat",description:"Glide through a rare freshwater swamp forest surrounded by lush green trees.",best_time:"June to September for the flooded forest experience",nearby:"Gowainghat and local river routes",image_url:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=85",latitude:25.005,longitude:91.981,estimated_cost:900},
-{id:"jaflong",name:"Jaflong",category:"Nature",region:"Gowainghat",description:"A scenic landscape of hills, river stones and the flowing Dawki River.",best_time:"October to April",nearby:"Dawki border area and tea gardens",image_url:"https://images.unsplash.com/photo-1643001607577-0a0332e79aab?auto=format&fit=crop&w=1200&q=85",latitude:25.166,longitude:92.018,estimated_cost:1200},
-{id:"bisanakandi",name:"Bisanakandi",category:"Water",region:"Gowainghat",description:"Where mountain streams meet clear water and layers of stone create a natural wonder.",best_time:"Monsoon season for flowing streams; check local conditions",nearby:"Gowainghat countryside",image_url:"https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1200&q=85",latitude:25.184,longitude:91.876,estimated_cost:1400},
-{id:"lalakhal",name:"Lalakhal",category:"Water",region:"Jaintiapur",description:"Take a boat ride across striking blue-green water framed by green hills.",best_time:"November to March for clearer water",nearby:"Jaintiapur",image_url:"https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=85",latitude:25.122,longitude:92.126,estimated_cost:1100},
-{id:"malnicherra",name:"Malnicherra Tea Estate",category:"Nature",region:"Sylhet Sadar",description:"Wander through rolling tea gardens at one of the region's historic estates.",best_time:"Throughout the year; confirm visitor access locally",nearby:"Sylhet city",image_url:"https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?auto=format&fit=crop&w=1200&q=85",latitude:24.899,longitude:91.878,estimated_cost:500},
-{id:"shahjalal",name:"Hazrat Shahjalal Dargah",category:"Culture",region:"Sylhet City",description:"Visit the actual Hazrat Shahjalal Dargah complex in Sylhet, with its historic shrine buildings and courtyard.",best_time:"Throughout the year; be respectful of local customs",nearby:"Dargah Mahalla and Sylhet city centre",image_url:"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Hajrat_Shahjalal_Dargah%2C_Sylhet%2C_Bangladesh.jpg/960px-Hajrat_Shahjalal_Dargah%2C_Sylhet%2C_Bangladesh.jpg",latitude:24.894,longitude:91.868,estimated_cost:300},
-{id:"tanguar",name:"Tanguar Haor",category:"Water",region:"Sunamganj",description:"Experience vast wetlands, migratory birds and peaceful boat journeys.",best_time:"Monsoon for water journeys; winter for migratory birds",nearby:"Sunamganj",image_url:"https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1200&q=85",latitude:25.117,longitude:91.064,estimated_cost:2200},
-{id:"sreemangal",name:"Sreemangal Tea Country",category:"Nature",region:"Moulvibazar",description:"Explore green tea slopes, forest trails and the quiet beauty of the countryside.",best_time:"October to March",nearby:"Lawachara National Park and tea estates",image_url:"https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?auto=format&fit=crop&w=1200&q=85",latitude:24.306,longitude:91.729,estimated_cost:1800}
+  { id: "ratargul", name: "Ratargul Swamp Forest", category: "Nature", region: "Gowainghat", description: "Glide through a rare freshwater swamp forest surrounded by lush green trees.", best_time: "June to September for the flooded forest experience", nearby: "Gowainghat and local river routes", image_url: "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=85", latitude: 25.005, longitude: 91.981, estimated_cost: 900 },
+  { id: "jaflong", name: "Jaflong", category: "Nature", region: "Gowainghat", description: "A scenic landscape of hills, river stones and the flowing Dawki River.", best_time: "October to April", nearby: "Dawki border area and tea gardens", image_url: "https://images.unsplash.com/photo-1643001607577-0a0332e79aab?auto=format&fit=crop&w=1200&q=85", latitude: 25.166, longitude: 92.018, estimated_cost: 1200 },
+  { id: "bisanakandi", name: "Bisanakandi", category: "Water", region: "Gowainghat", description: "Where mountain streams meet clear water and layers of stone create a natural wonder.", best_time: "Monsoon season for flowing streams; check local conditions", nearby: "Gowainghat countryside", image_url: "https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1200&q=85", latitude: 25.184, longitude: 91.876, estimated_cost: 1400 },
+  { id: "lalakhal", name: "Lalakhal", category: "Water", region: "Jaintiapur", description: "Take a boat ride across striking blue-green water framed by green hills.", best_time: "November to March for clearer water", nearby: "Jaintiapur", image_url: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=85", latitude: 25.122, longitude: 92.126, estimated_cost: 1100 },
+  { id: "malnicherra", name: "Malnicherra Tea Estate", category: "Nature", region: "Sylhet Sadar", description: "Wander through rolling tea gardens at one of the region's historic estates.", best_time: "Throughout the year; confirm visitor access locally", nearby: "Sylhet city", image_url: "https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?auto=format&fit=crop&w=1200&q=85", latitude: 24.899, longitude: 91.878, estimated_cost: 500 },
+  { id: "shahjalal", name: "Hazrat Shahjalal Dargah", category: "Culture", region: "Sylhet City", description: "Visit the actual Hazrat Shahjalal Dargah complex in Sylhet, with its historic shrine buildings and courtyard.", best_time: "Throughout the year; be respectful of local customs", nearby: "Dargah Mahalla and Sylhet city centre", image_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Hajrat_Shahjalal_Dargah%2C_Sylhet%2C_Bangladesh.jpg/960px-Hajrat_Shahjalal_Dargah%2C_Sylhet%2C_Bangladesh.jpg", latitude: 24.894, longitude: 91.868, estimated_cost: 300 },
+  { id: "tanguar", name: "Tanguar Haor", category: "Water", region: "Sunamganj", description: "Experience vast wetlands, migratory birds and peaceful boat journeys.", best_time: "Monsoon for water journeys; winter for migratory birds", nearby: "Sunamganj", image_url: "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1200&q=85", latitude: 25.117, longitude: 91.064, estimated_cost: 2200 },
+  { id: "sreemangal", name: "Sreemangal Tea Country", category: "Nature", region: "Moulvibazar", description: "Explore green tea slopes, forest trails and the quiet beauty of the countryside.", best_time: "October to March", nearby: "Lawachara National Park and tea estates", image_url: "https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?auto=format&fit=crop&w=1200&q=85", latitude: 24.306, longitude: 91.729, estimated_cost: 1800 }
 ];
 const fallbackFoods = [
-{name:"Seven-layer tea",description:"A colourful local tea experience, with distinct layers poured into one glass.",tag:"A SYLHET ORIGINAL",image_url:"https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=800&q=85"},
-{name:"Shatkora beef",description:"A fragrant Sylheti curry with the distinctive citrusy flavour of shatkora.",tag:"LOCAL CLASSIC",image_url:"https://images.unsplash.com/photo-1545247181-516773cae754?auto=format&fit=crop&w=800&q=85"},
-{name:"Akni",description:"A comforting aromatic rice dish, often cooked with meat and warming spices.",tag:"COMFORT FOOD",image_url:"https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=85"},
-{name:"Pitha",description:"Traditional homemade rice cakes enjoyed in different shapes and flavours.",tag:"TRADITIONAL",image_url:"https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=800&q=85"},
-{name:"Local citrus",description:"Taste the region's distinctive citrus fruits, including the famous shatkora.",tag:"FRESH & LOCAL",image_url:"https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=800&q=85"},
-{name:"Tea garden snacks",description:"Take a slow break with fresh tea and simple local snacks among the gardens.",tag:"SLOW MOMENTS",image_url:"https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=800&q=85"}
+  { name: "Seven-layer tea", description: "A colourful local tea experience, with distinct layers poured into one glass.", tag: "A SYLHET ORIGINAL", image_url: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=800&q=85" },
+  { name: "Shatkora beef", description: "A fragrant Sylheti curry with the distinctive citrusy flavour of shatkora.", tag: "LOCAL CLASSIC", image_url: "https://images.unsplash.com/photo-1545247181-516773cae754?auto=format&fit=crop&w=800&q=85" },
+  { name: "Akni", description: "A comforting aromatic rice dish, often cooked with meat and warming spices.", tag: "COMFORT FOOD", image_url: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=85" },
+  { name: "Pitha", description: "Traditional homemade rice cakes enjoyed in different shapes and flavours.", tag: "TRADITIONAL", image_url: "https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=800&q=85" },
+  { name: "Local citrus", description: "Taste the region's distinctive citrus fruits, including the famous shatkora.", tag: "FRESH & LOCAL", image_url: "https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=800&q=85" },
+  { name: "Tea garden snacks", description: "Take a slow break with fresh tea and simple local snacks among the gardens.", tag: "SLOW MOMENTS", image_url: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=800&q=85" }
 ];
 const $ = id => document.getElementById(id);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const money = n => "৳ " + Math.round(Number(n) || 0).toLocaleString("en-BD");
 const get = (k, d = []) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const set = (k, v) => localStorage.setItem(k, JSON.stringify(v));
@@ -422,7 +422,14 @@ function initSignin(linkError) {
     location.replace(nextPage());
   });
 }
+// Used by Register, Reset password and My account.
 function checkPasswords(f) {
+  const password = f.get("password"), missing = [];
+  if (password.length < 8) missing.push("at least 8 characters");
+  if (!/[A-Z]/.test(password)) missing.push("a capital letter");
+  if (!/[0-9]/.test(password)) missing.push("a number");
+  if (!/[^A-Za-z0-9\s]/.test(password)) missing.push("a symbol such as @ or #");
+  if (missing.length) throw new Error("Your password still needs: " + missing.join(", ") + ".");
   if (f.get("password") !== f.get("confirm")) throw new Error("The two passwords do not match.");
 }
 function initRegister() {
@@ -480,7 +487,7 @@ async function initAccount() {
   $("accountContent").innerHTML = `<div class="eyebrow">YOUR TRAVEL SPACE</div><h1 id="accountHello"></h1><p>${esc(user.email)} · Member since ${new Date(user.created_at).toLocaleDateString()}</p>
 <div class="account-stats"><a href="saved.html"><b>${esc(favs)}</b>Favourite places</a><a href="saved.html"><b>${esc(trips)}</b>Saved trips</a></div>
 <form class="panel account-panel" id="profileForm"><h3>Profile</h3><label class="field">Full name<input name="full_name" maxlength="100" autocomplete="name" required value="${esc(name)}"></label><button class="btn full">Save profile</button></form>
-<form class="panel account-panel" id="passwordForm"><h3>Change password</h3><label class="field">New password<input type="password" name="password" autocomplete="new-password" minlength="8" required></label><label class="field">Confirm new password<input type="password" name="confirm" autocomplete="new-password" minlength="8" required></label><button class="btn full">Change password</button></form>
+<form class="panel account-panel" id="passwordForm"><h3>Change password</h3><label class="field">New password<input type="password" name="password" autocomplete="new-password" minlength="8" required><small>At least 8 characters, with a capital letter, a number and a symbol (such as @ or #).</small></label><label class="field">Confirm new password<input type="password" name="confirm" autocomplete="new-password" minlength="8" required></label><button class="btn full">Change password</button></form>
 <p class="status" id="authStatus" role="status"></p><div class="account-actions">${role === "admin" ? '<a class="btn dark" href="admin.html">Admin dashboard</a>' : ""}<button class="outline-btn" type="button" id="logoutBtn">Sign out</button></div>`;
   const hello = n => { $("accountHello").textContent = n ? `Hello, ${n}.` : "Hello."; };
   hello(name);
@@ -641,29 +648,43 @@ document.addEventListener("DOMContentLoaded", boot);
 /* ---------- Food page: search, filter, details, places ---------- */
 // Keys must match the food names. Supabase can replace this object later.
 const FOOD_INFO = {
-  "Seven-layer tea": { category: "Drinks", area: "Sreemangal", place: "Sreemangal Tea Country",
+  "Seven-layer tea": {
+    category: "Drinks", area: "Sreemangal", place: "Sreemangal Tea Country",
     made: "Different teas, milk, sugar and spices. The exact recipe is closely kept.",
-    about: "Each layer has its own colour and taste. It became famous through Sreemangal's tea cabins." },
-  "Shatkora beef": { category: "Traditional", area: "Sylhet", place: "Hazrat Shahjalal Dargah",
+    about: "Each layer has its own colour and taste. It became famous through Sreemangal's tea cabins."
+  },
+  "Shatkora beef": {
+    category: "Traditional", area: "Sylhet", place: "Hazrat Shahjalal Dargah",
     made: "Beef, shatkora peel, onion, garlic, ginger and spices.",
-    about: "Shatkora, a citrus fruit of the region, gives the curry its sharp, slightly bitter aroma." },
-  "Akni": { category: "Traditional", area: "Sylhet", place: "Hazrat Shahjalal Dargah",
+    about: "Shatkora, a citrus fruit of the region, gives the curry its sharp, slightly bitter aroma."
+  },
+  "Akni": {
+    category: "Traditional", area: "Sylhet", place: "Hazrat Shahjalal Dargah",
     made: "Aromatic rice, meat, ghee or oil and whole spices.",
-    about: "A Sylheti favourite, especially at iftar during Ramadan." },
-  "Pitha": { category: "Snacks & sweets", area: "Across the Sylhet region",
+    about: "A Sylheti favourite, especially at iftar during Ramadan."
+  },
+  "Pitha": {
+    category: "Snacks & sweets", area: "Across the Sylhet region",
     made: "Rice flour or sticky rice, often with coconut or jaggery.",
-    about: "Made at home for winter and festivals. Chunga pitha is cooked inside bamboo." },
-  "Local citrus": { category: "Fruits", area: "Sylhet's hilly areas",
+    about: "Made at home for winter and festivals. Chunga pitha is cooked inside bamboo."
+  },
+  "Local citrus": {
+    category: "Fruits", area: "Sylhet's hilly areas",
     made: "Fresh fruit such as shatkora and Sylheti lemons.",
-    about: "The region's citrus is used in curries, pickles and drinks." },
-  "Tea garden snacks": { category: "Snacks & sweets", area: "Tea garden areas", place: "Malnicherra Tea Estate",
+    about: "The region's citrus is used in curries, pickles and drinks."
+  },
+  "Tea garden snacks": {
+    category: "Snacks & sweets", area: "Tea garden areas", place: "Malnicherra Tea Estate",
     made: "Tea with simple local snacks; choices differ from stall to stall.",
-    about: "A relaxed break during a tea garden visit." }
+    about: "A relaxed break during a tea garden visit."
+  }
 };
 const foodInfo = f => {
   const d = FOOD_INFO[f.name] || {};
-  return { category: f.category || d.category || "Other", area: f.area || d.area || "Sylhet",
-    made: f.made || d.made, about: f.about || d.about, place: f.place || d.place };
+  return {
+    category: f.category || d.category || "Other", area: f.area || d.area || "Sylhet",
+    made: f.made || d.made, about: f.about || d.about, place: f.place || d.place
+  };
 };
 function foodPlaceLink(info) {
   const d = info.place && destinations.find(x => x.name === info.place);
